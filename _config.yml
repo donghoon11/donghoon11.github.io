@@ -1,0 +1,79 @@
+# SITE CONFIGURATION
+title: Donghoon Oh
+author: Donghoon Oh
+description: >
+  Donghoon Oh, M.S. student at KAIST. Design for manufacturing, CAD and geometric modeling, LLMs for CAD, digital twin-based process simulation, and robot co-design.
+
+# ✅ 사용자 페이지이므로 빈 문자열("")
+baseurl: "" 
+# ✅ 본인 사이트 URL
+url: "https://donghoon11.github.io"
+
+# SEO PLUGIN
+social:
+  name: Donghoon Oh
+  links:
+    - https://github.com/donghoon11
+    # 필요 없으면 아래는 지우거나 주석 처리
+    # - https://www.linkedin.com/in/your-id
+    # - https://twitter.com/your-id
+
+# THEME SETTINGS
+navigation:
+  - {name: 'Home', link: '/'}
+  - {name: 'About', link: '/about'}
+  - {name: 'Publications', link: '/publications/'}
+  - {name: 'Projects', link: '/projects'}
+  - {name: 'Side B', link: '/side-b/'}
+  # - {name: 'Contact', link: '/contact'}
+
+tagline: >
+  Design for Manufacturing · CAD &amp; Geometric Modeling
+
+hero_img: posts/navy_lg.png
+
+email: ohdonghoon9@kaist.ac.kr
+
+# 필요 없으면 주석 처리
+# twitter_username: your_twitter
+github_username:  donghoon11
+linkedin_url: "https://www.linkedin.com/in/donghoon-oh-583916339/"
+# instagram_username: your_instagram
+
+# 댓글을 쓸 거면 본인 단축명으로 교체, 아니면 통째로 주석
+# disqus:
+#   shortname: your-disqus-shortname
+
+# google_tag_manager: GTM-XXXXXXX
+
+service_worker: false
+
+# BUILD SETTINGS
+markdown: kramdown
+kramdown:
+  input: GFM               # ✅ GFM 파서 사용(필수)
+highlighter: rouge
+# theme: jekyll-sleek
+
+exclude:
+  - README.md
+  - node_modules
+  - script
+  - package.json
+  - package-lock.json
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - npm-debug.log
+  - gulpfile.js
+  - sleek.jpg
+
+include: ['_pages']
+permalink: /:title/
+
+compress_html:
+  clippings: all
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag

@@ -1,0 +1,58 @@
+---
+layout: page
+title: Publications
+permalink: /publications/ksme2026-fall/
+---
+
+{% assign img = '/assets/img/publications/ksme2026-fall/' %}
+<article class="pub-detail">
+  <a class="back-link" href="{{ '/publications/' | relative_url }}">&larr; All publications</a>
+
+  <header class="pub-detail__head">
+    <p class="pub-detail__venue">KSME 2026 Annual Conference · Nov. 2026</p>
+    <h2 class="pub-detail__title">Mechanical Parts CAD Editing to Satisfy Manufacturing Constraints via Structure-Aware Small Language Model</h2>
+    <p class="pub-detail__authors"><strong>Oh, D.</strong>, Kim, S., &amp; Kang, N.*</p>
+  </header>
+
+  <p class="pub-detail__summary">
+    Editing a mechanical-part CAD model from a plain-language request is hard. The design history
+    is long, dimensions must be exact, and operations depend on each other. This work pairs the CAD
+    sequence with a feature-level graph of the part. A fine-tuned small language model first finds
+    the feature to edit, then writes a small patch with only the changed operations and values,
+    instead of regenerating the whole model.
+  </p>
+
+  <figure class="pub-figure pub-figure--video">
+    <video controls muted loop playsinline preload="metadata"
+           poster="{{ img | append: 'video-cover.jpg' | relative_url }}">
+      <source src="{{ '/assets/video/ksme2026-fall-demo.mp4' | relative_url }}" type="video/mp4">
+    </video>
+    <figcaption>How one edit is made: the model finds the bend with a too-narrow relief, locates the operation and coordinates, and replaces only that part of the CAD sequence.</figcaption>
+  </figure>
+
+  <section class="pub-detail__section">
+    <h3>Problem</h3>
+    <p>A design can be geometrically valid and still be impossible to make. The task is to take such a part and a designer's instruction, and return a CAD model that meets the manufacturing rules.</p>
+    <figure class="pub-figure">
+      <img src="{{ img | append: 'problem.jpg' | relative_url }}" alt="Text-to-manufacturable CAD edit: designer, LLM, result" loading="lazy" width="1601" height="753" />
+    </figure>
+  </section>
+
+  <section class="pub-detail__section">
+    <h3>Framework</h3>
+    <p>The instruction, the CAD sequence, and a hierarchical graph of the part go into the language model together. The model searches for the edit target, edits it locally, and a de-tokenizer rebuilds the CAD model.</p>
+    <figure class="pub-figure">
+      <img src="{{ img | append: 'framework.jpg' | relative_url }}" alt="Overall framework of the structure-aware CAD editing model" loading="lazy" width="1601" height="753" />
+    </figure>
+  </section>
+
+  <section class="pub-detail__section">
+    <h3>Results</h3>
+    <p>Example of an edit, with a forming simulation of the part before and after. Widening the bend relief reduces the stress concentration at the relief corner. The main remaining challenges are matching the requested edit and placing it precisely.</p>
+    <figure class="pub-figure">
+      <img src="{{ img | append: 'result.jpg' | relative_url }}" alt="Editing result with von Mises stress before and after the edit" loading="lazy" width="1601" height="753" />
+    </figure>
+  </section>
+
+  <p class="pubs__note">Figures and video from the conference presentation. * Corresponding author</p>
+</article>
